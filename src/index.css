@@ -6,48 +6,215 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #0f172a;
+  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
   color: #f8fafc;
   min-height: 100vh;
 }
 
 .page-container {
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1.5rem;
 }
 
 .card {
-  background-color: #1e293b;
+  background-color: rgba(30, 41, 59, 0.9);
   border: 1px solid #334155;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+  width: 100%;
+}
+
+.input-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.input-box {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-box:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.error-banner {
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.25rem;
-  border-radius: 8px;
+  padding: 0.8rem 1.35rem;
+  border-radius: 10px;
   font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
   border: none;
-  background-color: #3b82f6;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
   color: white;
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
 }
 
 .btn:hover {
-  background-color: #2563eb;
+  filter: brightness(1.1);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-login {
+  border-radius: 999px;
 }
 
 .btn-secondary {
-  background-color: #475569;
+  background: #334155;
+  border: 1px solid #475569;
 }
 
 .btn-secondary:hover {
-  background-color: #334155;
+  background: #475569;
+  box-shadow: none;
+}
+
+/* Botones del Menú Principal (Recuadro 2 de la pizarra) */
+.menu-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.15s, background-color 0.2s;
+}
+
+.menu-option-btn:hover {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.08);
+  transform: translateY(-2px);
+}
+
+.menu-option-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.03em;
+}
+
+.menu-option-desc {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+/* Maquetación de la página SUM (Recuadro 3 de la pizarra) */
+.sum-top-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0.85rem;
+}
+
+.sum-plus-symbol {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #38bdf8;
+  padding-bottom: 0.55rem;
+  user-select: none;
+}
+
+.sum-input {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.sum-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.result-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: 10px;
+  background-color: #0f172a;
+  border: 2px dashed #38bdf8;
+}
+
+.result-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.result-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-top: 0.15rem;
+  word-break: break-all;
+}
+
+@media (max-width: 480px) {
+  .sum-top-row,
+  .sum-bottom-row {
+    grid-template-columns: 1fr;
+  }
+  .sum-plus-symbol {
+    text-align: center;
+    padding-bottom: 0;
+  }
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import LoginPage from './pages/LoginPage.jsx'
 import MenuPage from './pages/MenuPage.jsx'
@@ -9,20 +9,28 @@ import FormPage from './pages/FormPage.jsx'
 
 /**
  * Componente principal de rutas y condición de autenticación.
- * Responsable asignado: Persona 1 (@NeyAlejandro)
+ * Responsable: Persona 1 (@NeyAlejandro)
  */
 export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState(() => {
+    return sessionStorage.getItem('auth_user') || null
+  })
+  const isAuthenticated = Boolean(user)
+
+  useEffect(() => {
+    if (user) {
+      sessionStorage.setItem('auth_user', user)
+    } else {
+      sessionStorage.removeItem('auth_user')
+    }
+  }, [user])
 
   const handleLogin = (username) => {
-    setUser(username)
-    setIsAuthenticated(true)
+    setUser(username.trim())
   }
 
   const handleLogout = () => {
     setUser(null)
-    setIsAuthenticated(false)
   }
 
   return (
@@ -53,7 +61,11 @@ export default function App() {
       <Route
         path="/sum"
         element={
-          isAuthenticated ? <SumPage /> : <Navigate to="/login" replace />
+          isAuthenticated ? (
+            <SumPage user={user} />
+          ) : (
+            <Navigate to="/login" replace />
+          )
         }
       />
       <Route
