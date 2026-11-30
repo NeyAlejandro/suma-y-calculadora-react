@@ -1,28 +1,28 @@
-import { Link } from 'react-router-dom'
+import { CalculatorGrid } from '../components/organisms/index.js'
+import { FullScreenLayout } from '../components/templates/index.js'
+import { CALCULATOR_KEY_ROWS } from '../config/calculatorKeys.js'
+import { useCalculator } from '../hooks/index.js'
 
 /**
- * TAREA #4 - Responsable: @JuanZzz4 (Persona 2)
- * Segun el diagrama de la pizarra (derecha) y requerimiento:
- * - Debe ocupar TODA LA PANTALLA (100vw x 100vh).
- * - Display grande superior para mostrar la operación y resultado.
- * - Botones del diagrama:
- *   Fila 1: [Reset] [÷] [×] [⌫ / -]
- *   Fila 2: [7] [8] [9] [-]
- *   Fila 3: [4] [5] [6] [+]
- *   Fila 4: [1] [2] [3] [=]
- *   Fila 5: [00] [0] [.]
+ * Página Calculadora Full Screen (100vw x 100vh):
+ * Genera toda la grilla de teclas dinámicamente desde CALCULATOR_KEY_ROWS con .map().
  */
 export default function CalculatorPage() {
-  // TODO (@JuanZzz4): Implementar calculadora full-screen (100vw, 100vh) con CSS Grid y operaciones básicas (+, -, ×, ÷, Reset, 00)
+  const { displayValue, expression, hasError, handleKeyPress } = useCalculator()
+
   return (
-    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', padding: '1rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h1>Calculadora Full Screen</h1>
-        <Link to="/menu" className="btn btn-secondary">Volver al Menú</Link>
-      </div>
-      <div className="card" style={{ flex: 1 }}>
-        <p>TODO (@JuanZzz4): Implementar pantalla de resultados y grilla de botones a pantalla completa.</p>
-      </div>
-    </div>
+    <FullScreenLayout
+      badge="Módulo Calculator"
+      title="Calculadora Full Screen"
+      backLabel="Volver al Menú"
+    >
+      <CalculatorGrid
+        expression={expression}
+        displayValue={displayValue}
+        hasError={hasError}
+        keyRows={CALCULATOR_KEY_ROWS}
+        onKeyPress={handleKeyPress}
+      />
+    </FullScreenLayout>
   )
 }
