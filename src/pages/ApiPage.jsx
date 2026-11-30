@@ -1,23 +1,66 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { SearchBar } from '../components/molecules/index.js'
+import { DataList, DetailModal } from '../components/organisms/index.js'
+import { MainLayout } from '../components/templates/index.js'
+import { RICK_MORTY_API_URL, mapCharacterList } from '../config/apiConfig.js'
+import { useApiSearch } from '../hooks/index.js'
 
 /**
- * TAREA #5 - Responsable: @JuanZzz4 (Persona 2)
- * Segun el diagrama de la pizarra (abajo al centro y derecha):
- * - Buscador superior con DEBOUNCE ([Debounce | 🔍]) para filtrar personajes/elementos sin saturar la API (ej. PokéAPI, Star Wars SWAPI o Rick & Morty).
- * - Grilla de tarjetas (4 columnas en el dibujo) con imagen y texto.
- * - Al hacer clic en una tarjeta, abrir un MODAL de detalle con botón [X] para cerrar, imagen a la izquierda y descripción a la derecha.
+ * Página de Consumo de API con Debounce y Modal:
+ * Reutiliza MainLayout, SearchBar, DataList, DetailModal y el custom hook useApiSearch.
  */
 export default function ApiPage() {
-  // TODO (@JuanZzz4): Implementar custom hook o efecto de Debounce, fetch a la API elegida, grilla de cards y modal con botón [X]
+  const [selectedItem, setSelectedItem] = useState(null)
+
+  const {
+    query,
+    setQuery,
+    debouncedQuery,
+    items,
+    loading,
+    error,
+    isDebouncing,
+  } = useApiSearch({
+    baseUrl: RICK_MORTY_API_URL,
+    queryParam: 'name',
+    debounceMs: 450,
+    mapResponse: mapCharacterList,
+  })
+
+  const statusText = loading
+    ? ''
+    : debouncedQuery
+      ? `${items.length} resultado(s) para "${debouncedQuery}"`
+      : `Mostrando ${items.length} personajes (Rick & Morty API)`
+
   return (
-    <div className="page-container">
-      <div className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <h1>Consumo de API (con Debounce y Modal)</h1>
-          <Link to="/menu" className="btn btn-secondary">Volver al Menú</Link>
-        </div>
-        <p>TODO (@JuanZzz4): Implementar barra de búsqueda con Debounce, tarjetas y modal de detalle [X].</p>
-      </div>
-    </div>
+    <MainLayout
+      badge="Módulo API"
+      title="Consumo de API (Debounce y Modal)"
+      backLabel="Volver al Menú"
+      maxWidth="1040px"
+    >
+      <SearchBar
+        value={query}
+        onChange={setQuery}
+        placeholder="Buscar personaje con Debounce (ej. Rick, Morty, Summer)..."
+        isDebouncing={isDebouncing}
+        statusText={statusText}
+      />
+
+      <DataList
+        items={items}
+        loading={loading}
+        error={error}
+        emptyMessage={
+          debouncedQuery
+            ? `No se encontraron personajes para "${debouncedQuery}".`
+            : 'No hay resultados disponibles.'
+        }
+        onSelectItem={setSelectedItem}
+      />
+
+      <DetailModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+    </MainLayout>
   )
 }
