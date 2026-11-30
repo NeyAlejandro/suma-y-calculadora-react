@@ -18,7 +18,13 @@ export default function CalculatorPage() {
     <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', padding: '1rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <h1>Calculadora Full Screen</h1>
-        <Link to="/menu" className="btn btn-secondary">Volver al Menú</Link>
+        <Link
+          to="/menu"
+          className="btn btn-secondary"
+          aria-label="Regresar al menú principal"
+        >
+          Volver al Menú
+        </Link>
       </div>
       <div className="card" style={{ flex: 1 }}>
         <p>TODO (@JuanZzz4): Implementar pantalla de resultados y grilla de botones a pantalla completa.</p>
